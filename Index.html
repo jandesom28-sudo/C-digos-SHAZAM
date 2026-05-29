@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shazam - Kraft Land FF</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #121212;
+            color: #FFFFFF;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            padding: 12px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 16px 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #E50914;
+            box-shadow: 0 0 20px rgba(229, 9, 20, 0.3);
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 900;
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 0 0 20px rgba(229, 9, 20, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .items-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        .item-card {
+            background: linear-gradient(135deg, #1E1E1E 0%, #2a2a2a 100%);
+            border: 2px solid #E50914;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 0 15px rgba(229, 9, 20, 0.4), inset 0 0 10px rgba(255, 215, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .item-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 25px rgba(229, 9, 20, 0.6), inset 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .item-image {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            display: block;
+            object-fit: cover;
+        }
+
+        .item-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: #FFD700;
+            margin-bottom: 8px;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+        }
+
+        .item-description {
+            font-size: 14px;
+            color: #FFFFFF;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            word-break: break-word;
+        }
+
+        .item-video {
+            width: 100%;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .code-section {
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid #FFD700;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .code-status {
+            font-size: 12px;
+            color: #FFD700;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .code-display {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #FFD700;
+            word-break: break-all;
+            margin-bottom: 8px;
+            min-height: 20px;
+        }
+
+        .code-display.locked {
+            letter-spacing: 2px;
+        }
+
+        .code-button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+
+        .code-button.copy {
+            background-color: #FFD700;
+            color: #121212;
+        }
+
+        .code-button.copy:hover {
+            background-color: #FFF44F;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        .code-button.locked {
+            background-color: #666666;
+            color: #999999;
+            cursor: not-allowed;
+        }
+
+        .item-controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 80px;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-edit {
+            background-color: #00C853;
+            color: #FFFFFF;
+        }
+
+        .btn-edit:hover {
+            background-color: #00E676;
+            box-shadow: 0 0 10px rgba(0, 200, 83, 0.5);
+        }
+
+        .btn-delete {
+            background-color: #E50914;
+            color: #FFFFFF;
+        }
+
+        .btn-delete:hover {
+            background-color: #FF0027;
+            box-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+        }
+
+        .admin-button {
+            position: fixed;
+            bottom: 12px;
+            right: 12px;
+            width: 50px;
+            height: 50px;
+            background-color: rgba(229, 9, 20, 0.2);
+            border: 2px solid #E50914;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(229, 9, 20, 0.3);
+        }
+
+        .admin-button:hover {
+            box-shadow: 0 0 30px rgba(229, 9, 20, 0.6);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            padding: 12px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1E1E1E 0%, #2a2a2a 100%);
+            border: 2px solid #E50914;
+            border-radius: 8px;
+            padding: 20px;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 0 30px rgba(229, 9, 20, 0.5);
+            width: 100%;
+        }
+
+        @media (min-width: 600px) {
+            .modal-content {
+                max-width: 500px;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #FFD700;
+        }
+
+        .modal-header h2 {
+            color: #FFD700;
+            font-size: 20px;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #E50914;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #FFD700;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 13px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            background-color: #0a0a0a;
+            border: 1px solid #FFD700;
+            border-radius: 4px;
+            color: #FFFFFF;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            border-color: #FFD700;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: block;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 10px;
+            background-color: #00C853;
+            color: #FFFFFF;
+            border-radius: 4px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .file-input-label:hover {
+            background-color: #00E676;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-preview {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #FFD700;
+        }
+
+        .option-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            flex: 1;
+            min-width: 100px;
+            padding: 10px;
+            border: 2px solid #FFD700;
+            background-color: transparent;
+            color: #FFD700;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn.active {
+            background-color: #FFD700;
+            color: #121212;
+        }
+
+        .option-btn:hover {
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+        }
+
+        .schedule-time {
+            display: none;
+        }
+
+        .schedule-time.active {
+            display: block;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .modal-btn.save {
+            background-color: #FFD700;
+            color: #121212;
+        }
+
+        .modal-btn.save:hover {
+            background-color: #FFF44F;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        .modal-btn.cancel {
+            background-color: #E50914;
+            color: #FFFFFF;
+        }
+
+        .modal-btn.cancel:hover {
+            background-color: #FF0027;
+        }
+
+        .password-modal-content {
+            text-align: center;
+        }
+
+        .password-input {
+            margin: 20px 0;
+        }
+
+        .btn-full {
+            width: 100%;
+            padding: 12px;
+            background-color: #FFD700;
+            color: #121212;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-full:hover {
+            background-color: #FFF44F;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        .publish-button {
+            position: fixed;
+            bottom: 12px;
+            left: 12px;
+            padding: 12px 20px;
+            background-color: #FFD700;
+            color: #121212;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+            display: none;
+        }
+
+        .publish-button.active {
+            display: block;
+        }
+
+        .publish-button:hover {
+            background-color: #FFF44F;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .add-item-button {
+            position: fixed;
+            bottom: 70px;
+            right: 12px;
+            width: 50px;
+            height: 50px;
+            background-color: #00C853;
+            border: 2px solid #00C853;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 28px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 200, 83, 0.3);
+        }
+
+        .add-item-button.active {
+            display: flex;
+        }
+
+        .add-item-button:hover {
+            box-shadow: 0 0 30px rgba(0, 200, 83, 0.6);
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .remove-video-btn {
+            display: inline-block;
+            background-color: #E50914;
+            color: #FFFFFF;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .remove-video-btn:hover {
+            background-color: #FF0027;
+        }
+
+        .loading {
+            text-align: center;
+            color: #FFD700;
+            padding: 20px;
+            font-size: 14px;
+        }
+
+        .success-message {
+            background-color: rgba(0, 200, 83, 0.3);
+            border: 1px solid #00C853;
+            color: #00C853;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            text-align: center;
+            font-size: 13px;
+            display: none;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔥 SHAZAM 🔥</h1>
+        </div>
+        <div class="items-grid" id="itemsGrid"></div>
+    </div>
+
+    <button class="admin-button" id="adminButton">⚙️</button>
+    <button class="add-item-button" id="addItemButton">+</button>
+    <button class="publish-button" id="publishButton">💾 PUBLICAR</button>
+
+    <div class="modal" id="adminModal">
+        <div class="modal-content password-modal-content">
+            <div class="modal-header">
+                <h2>Acesso Admin</h2>
+                <button class="modal-close" onclick="closeAdminModal()">✕</button>
+            </div>
+            <div class="form-group password-input">
+                <input type="password" id="adminPassword" placeholder="Digite a senha" onkeypress="if(event.key==='Enter')loginAdmin()">
+            </div>
+            <button class="btn-full" onclick="loginAdmin()">Entrar</button>
+        </div>
+    </div>
+
+    <div class="modal" id="formModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="formTitle">Novo Item</h2>
+                <button class="modal-close" onclick="closeFormModal()">✕</button>
+            </div>
+            <div class="success-message" id="successMessage">✅ Salvo com sucesso!</div>
+            <form id="itemForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label>Nome do Item</label>
+                    <input type="text" id="itemName" required>
+                </div>
+                <div class="form-group">
+                    <label>Descrição Completa</label>
+                    <textarea id="itemDescription" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Código</label>
+                    <input type="text" id="itemCode" required>
+                </div>
+                <div class="form-group">
+                    <label>Foto</label>
+                    <div class="file-input-wrapper">
+                        <label class="file-input-label" for="itemImage">🖼️ Selecionar Imagem</label>
+                        <input type="file" id="itemImage" accept="image/*">
+                    </div>
+                    <div class="file-preview" id="imagePreview"></div>
+                </div>
+                <div class="form-group">
+                    <label>Link do Vídeo (YouTube/TikTok)</label>
+                    <input type="text" id="itemVideo" placeholder="https://...">
+                    <button type="button" class="remove-video-btn" id="removeVideoBtn" style="display:none;" onclick="removeVideoFromForm()">🗑️ Remover Vídeo</button>
+                </div>
+                <div class="form-group">
+                    <label>Status do Código</label>
+                    <div class="option-group">
+                        <button type="button" class="option-btn active" onclick="setCodeStatus('locked')">🔒 Bloqueado</button>
+                        <button type="button" class="option-btn" onclick="setCodeStatus('unlocked')">✅ Liberar Agora</button>
+                        <button type="button" class="option-btn" onclick="setCodeStatus('scheduled')">⏰ Agendar</button>
+                    </div>
+                </div>
+                <div class="schedule-time" id="scheduleTime">
+                    <div class="form-group">
+                        <label>Hora de Liberação</label>
+                        <input type="datetime-local" id="scheduleDateTime">
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="modal-btn save">💾 Salvar</button>
+                    <button type="button" class="modal-btn cancel" onclick="closeFormModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <audio id="clickSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+    </audio>
+    <audio id="unlockSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRpYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQiUAACAgIB/f39/f4CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA" type="audio/wav">
+    </audio>
+    <audio id="successSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRpYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQiUAACAgIB/f39/f4CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA" type="audio/wav">
+    </audio>
+    <audio id="allowSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRpYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQiUAACAgIB/f39/f4CAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA" type="audio/wav">
+    </audio>
+
+    <script>
+        const BIN_ID = '67ea327cad19ca7ae948f4e1';
+        const MASTER_KEY = '$2a$10$V7yZ8WvT7sR6qP5oN4mK3jL2kI7hG6fE5dC4bA9s8dF7gH6jK';
+        const ADMIN_PASSWORD = 'shazamadmin';
+        const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+
+        let isAdmin = false;
+        let currentItems = [];
+        let editingItemIndex = null;
+        let currentCodeStatus = 'locked';
+        let adminClickCount = 0;
+        let adminClickTimeout;
+
+        function playSound(soundId) {
+            const sound = document.getElementById(soundId);
+            if (sound) {
+                sound.currentTime = 0;
+                sound.play().catch(() => {});
+            }
+        }
+
+        function playClickSound() {
+            playSound('clickSound');
+        }
+
+        function playUnlockSound() {
+            playSound('unlockSound');
+        }
+
+        function playSuccessSound() {
+            playSound('successSound');
+        }
+
+        function playAllowSound() {
+            playSound('allowSound');
+        }
+
+        async function loadItems() {
+            try {
+                const response = await fetch(API_URL, {
+                    headers: {
+                        'X-Master-Key': MASTER_KEY
+                    }
+                });
+                const data = await response.json();
+                currentItems = data.record.itens || [];
+                renderItems();
+            } catch (error) {
+                console.error('Erro ao carregar:', error);
+            }
+        }
+
+        function renderItems() {
+            const grid = document.getElementById('itemsGrid');
+            grid.innerHTML = '';
+
+            currentItems.forEach((item, index) => {
+                const isCodeUnlocked = item.codeStatus === 'unlocked' || 
+                    (item.codeStatus === 'scheduled' && new Date(item.scheduleDateTime) <= new Date());
+                
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'item-card';
+                
+                let html = '';
+                
+                if (item.image) {
+                    html += `<img src="${item.image}" alt="${item.name}" class="item-image">`;
+                }
+                
+                html += `<div class="item-title">${item.name}</div>`;
+                html += `<div class="item-description">${item.description}</div>`;
+                
+                if (item.video) {
+                    const videoId = extractVideoId(item.video);
+                    if (videoId) {
+                        html += `<div class="video-container"><iframe src="${videoId}" allowfullscreen></iframe></div>`;
+                    }
+                }
+                
+                html += `<div class="code-section">`;
+                html += `<div class="code-status">${isCodeUnlocked ? '✅ CÓDIGO REVELADO' : '🔒 CÓDIGO BLOQUEADO'}</div>`;
+                html += `<div class="code-display ${isCodeUnlocked ? '' : 'locked'}">${isCodeUnlocked ? item.code : '•'.repeat(18)}</div>`;
+                
+                if (isCodeUnlocked) {
+                    html += `<button class="code-button copy" onclick="copyCode('${item.code}')">📋 COPIAR CÓDIGO</button>`;
+                } else {
+                    html += `<button class="code-button locked" disabled>🔒 CÓDIGO OCULTO</button>`;
+                }
+                
+                html += `</div>`;
+                
+                if (isAdmin) {
+                    html += `<div class="item-controls">`;
+                    html += `<button class="btn btn-edit" onclick="editItem(${index})">✏️ EDITAR</button>`;
+                    html += `<button class="btn btn-delete" onclick="deleteItem(${index})">🗑️ APAGAR</button>`;
+                    if (!isCodeUnlocked) {
+                        html += `<button class="btn btn-edit" onclick="unlockCode(${index})">🔓 LIBERAR</button>`;
+                    } else {
+                        html += `<button class="btn btn-delete" onclick="lockCode(${index})">🔒 BLOQUEAR</button>`;
+                    }
+                    html += `</div>`;
+                }
+                
+                itemDiv.innerHTML = html;
+                grid.appendChild(itemDiv);
+            });
+        }
+
+        function extractVideoId(url) {
+            if (!url) return null;
+            
+            if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                let videoId;
+                if (url.includes('youtube.com/watch')) {
+                    videoId = new URL(url).searchParams.get('v');
+                } else if (url.includes('youtu.be')) {
+                    videoId = url.split('youtu.be/')[1]?.split('?')[0];
+                }
+                return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
+            } else if (url.includes('tiktok.com')) {
+                return `https://www.tiktok.com/embed/v2/${url.split('/video/')[1]?.split('?')[0]}`;
+            }
+            return null;
+        }
+
+        function copyCode(code) {
+            playClickSound();
+            navigator.clipboard.writeText(code).then(() => {
+                playSuccessSound();
+                alert('✅ Código copiado!');
+            }).catch(() => {
+                alert('Erro ao copiar');
+            });
+        }
+
+        function unlockCode(index) {
+            playUnlockSound();
+            currentItems[index].codeStatus = 'unlocked';
+            currentItems[index].scheduleDateTime = null;
+            renderItems();
+        }
+
+        function lockCode(index) {
+            playUnlockSound();
+            currentItems[index].codeStatus = 'locked';
+            currentItems[index].scheduleDateTime = null;
+            renderItems();
+        }
+
+        function deleteItem(index) {
+            if (confirm('Confirmar exclusão?')) {
+                playClickSound();
+                currentItems.splice(index, 1);
+                renderItems();
+                showPublishButton();
+            }
+        }
+
+        function editItem(index) {
+            playClickSound();
+            editingItemIndex = index;
+            const item = currentItems[index];
+            
+            document.getElementById('formTitle').textContent = 'Editar Item';
+            document.getElementById('itemName').value = item.name;
+            document.getElementById('itemDescription').value = item.description;
+            document.getElementById('itemCode').value = item.code;
+            document.getElementById('itemVideo').value = item.video || '';
+            
+            currentCodeStatus = item.codeStatus || 'locked';
+            
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            if (currentCodeStatus === 'locked') {
+                document.querySelectorAll('.option-btn')[0].classList.add('active');
+            } else if (currentCodeStatus === 'unlocked') {
+                document.querySelectorAll('.option-btn')[1].classList.add('active');
+            } else if (currentCodeStatus === 'scheduled') {
+                document.querySelectorAll('.option-btn')[2].classList.add('active');
+                document.getElementById('scheduleTime').classList.add('active');
+            }
+            
+            if (item.image) {
+                document.getElementById('imagePreview').textContent = '✅ Imagem carregada';
+            } else {
+                document.getElementById('imagePreview').textContent = '';
+            }
+            
+            if (item.video) {
+                document.getElementById('removeVideoBtn').style.display = 'inline-block';
+            } else {
+                document.getElementById('removeVideoBtn').style.display = 'none';
+            }
+            
+            openFormModal();
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            playClickSound();
+            
+            const name = document.getElementById('itemName').value;
+            const description = document.getElementById('itemDescription').value;
+            const code = document.getElementById('itemCode').value;
+            const videoUrl = document.getElementById('itemVideo').value;
+            const imageInput = document.getElementById('itemImage');
+            
+            let scheduleDateTime = null;
+            if (currentCodeStatus === 'scheduled') {
+                scheduleDateTime = document.getElementById('scheduleDateTime').value;
+            }
+            
+            if (editingItemIndex !== null) {
+                currentItems[editingItemIndex].name = name;
+                currentItems[editingItemIndex].description = description;
+                currentItems[editingItemIndex].code = code;
+                currentItems[editingItemIndex].video = videoUrl;
+                currentItems[editingItemIndex].codeStatus = currentCodeStatus;
+                currentItems[editingItemIndex].scheduleDateTime = scheduleDateTime;
+                
+                if (imageInput.files.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        currentItems[editingItemIndex].image = e.target.result;
+                        renderItems();
+                        showPublishButton();
+                    };
+                    reader.readAsDataURL(imageInput.files[0]);
+                } else {
+                    renderItems();
+                    showPublishButton();
+                }
+                
+                editingItemIndex = null;
+            } else {
+                const newItem = {
+                    name,
+                    description,
+                    code,
+                    video: videoUrl,
+                    image: '',
+                    codeStatus: currentCodeStatus,
+                    scheduleDateTime
+                };
+                
+                if (imageInput.files.length > 0) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        newItem.image = e.target.result;
+                        currentItems.push(newItem);
+                        renderItems();
+                        showPublishButton();
+                    };
+                    reader.readAsDataURL(imageInput.files[0]);
+                } else {
+                    currentItems.push(newItem);
+                    renderItems();
+                    showPublishButton();
+                }
+            }
+            
+            document.getElementById('successMessage').classList.add('active');
+            setTimeout(() => {
+                document.getElementById('successMessage').classList.remove('active');
+                closeFormModal();
+            }, 1500);
+        }
+
+        function setCodeStatus(status) {
+            playClickSound();
+            currentCodeStatus = status;
+            
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            
+            if (status === 'scheduled') {
+                document.getElementById('scheduleTime').classList.add('active');
+            } else {
+                document.getElementById('scheduleTime').classList.remove('active');
+            }
+        }
+
+        function removeVideoFromForm() {
+            playClickSound();
+            document.getElementById('itemVideo').value = '';
+            document.getElementById('removeVideoBtn').style.display = 'none';
+        }
+
+        function openFormModal() {
+            document.getElementById('formModal').classList.add('active');
+        }
+
+        function closeFormModal() {
+            playClickSound();
+            document.getElementById('formModal').classList.remove('active');
+            document.getElementById('itemForm').reset();
+            document.getElementById('imagePreview').textContent = '';
+            document.getElementById('scheduleTime').classList.remove('active');
+            editingItemIndex = null;
+            currentCodeStatus = 'locked';
+            
+            document.querySelectorAll('.option-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === 0);
+            });
+        }
+
+        function closeAdminModal() {
+            playClickSound();
+            document.getElementById('adminModal').classList.remove('active');
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function loginAdmin() {
+            playClickSound();
+            const password = document.getElementById('adminPassword').value;
+            
+            if (password === ADMIN_PASSWORD) {
+                isAdmin = true;
+                playAllowSound();
+                closeAdminModal();
+                showPublishButton();
+                document.getElementById('addItemButton').classList.add('active');
+                renderItems();
+            } else {
+                alert('Senha incorreta');
+            }
+        }
+
+        function showPublishButton() {
+            if (isAdmin) {
+                document.getElementById('publishButton').classList.add('active');
+            }
+        }
+
+        async function publishItems() {
+            playClickSound();
+            
+            try {
+                await fetch(API_URL, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': MASTER_KEY
+                    },
+                    body: JSON.stringify({ itens: currentItems })
+                });
+                
+                playSuccessSound();
+                alert('✅ PUBLICADO com sucesso!');
+                document.getElementById('publishButton').classList.remove('active');
+            } catch (error) {
+                alert('Erro ao publicar');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadItems();
+            
+            const adminButton = document.getElementById('adminButton');
+            adminButton.addEventListener('click', () => {
+                adminClickCount++;
+                clearTimeout(adminClickTimeout);
+                
+                if (adminClickCount === 3) {
+                    playClickSound();
+                    adminClickCount = 0;
+                    document.getElementById('adminModal').classList.add('active');
+                } else {
+                    adminClickTimeout = setTimeout(() => {
+                        adminClickCount = 0;
+                    }, 500);
+                }
+            });
+            
+            document.getElementById('addItemButton').addEventListener('click', () => {
+                playClickSound();
+                editingItemIndex = null;
+                document.getElementById('formTitle').textContent = 'Novo Item';
+                document.getElementById('itemForm').reset();
+                document.getElementById('imagePreview').textContent = '';
+                document.getElementById('scheduleTime').classList.remove('active');
+                currentCodeStatus = 'locked';
+                
+                document.querySelectorAll('.option-btn').forEach((btn, i) => {
+                    btn.classList.toggle('active', i === 0);
+                });
+                
+                openFormModal();
+            });
+            
+            document.getElementById('publishButton').addEventListener('click', () => {
+                publishItems();
+            });
+            
+            document.getElementById('itemImage').addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    document.getElementById('imagePreview').textContent = '✅ Imagem carregada';
+                }
+            });
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('shazamadmin') !== null) {
+                document.getElementById('adminModal').classList.add('active');
+            }
+        });
+    </script>
+</body>
+  </html>
